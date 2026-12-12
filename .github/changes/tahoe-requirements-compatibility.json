@@ -1,0 +1,7 @@
+{
+  "group": "chores",
+  "order": 0,
+  "authors": ["wanrd"],
+  "zh": "在 TahoeLaunch 自述文件中说明电脑配置要求、应用兼容性及 iPhone 镜像限制。",
+  "en": "Document TahoeLaunch PC requirements, application compatibility, and the iPhone Mirroring limitation in the README."
+}

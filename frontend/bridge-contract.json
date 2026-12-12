@@ -1,0 +1,47 @@
+{
+  "bridgeApi": "1.0.0",
+  "methods": [
+    "hello",
+    "i18n.getBundle",
+    "ui.notify",
+    "ui.confirm",
+    "ui.copy",
+    "ui.openExternal",
+    "ui.showForm",
+    "ui.setTitle",
+    "ui.setBadge",
+    "ui.openView",
+    "ui.close",
+    "ui.navigate",
+    "vm.list",
+    "vm.get",
+    "command.invoke",
+    "settings.get",
+    "settings.set",
+    "storage.get",
+    "storage.set",
+    "storage.list",
+    "storage.delete",
+    "file.pick",
+    "file.save",
+    "file.read",
+    "file.write",
+    "task.start",
+    "task.update",
+    "task.finish",
+    "net.fetch",
+    "events.subscribe",
+    "events.unsubscribe"
+  ],
+  "events": [
+    "theme.changed",
+    "locale.changed",
+    "vm.stateChanged",
+    "view.visibilityChanged",
+    "task.updated"
+  ],
+  "experimental": {
+    "methods": [],
+    "events": []
+  }
+}

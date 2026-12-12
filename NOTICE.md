@@ -158,3 +158,7 @@ bindings), local media discovery and installer download
 updates (`internal/app/runtime_bindings.go`, `internal/selfupdate`,
 `internal/version`), and the program identity and configuration location
 (`main.go`, `internal/cli/instance_id.go`, `internal/config/config.go`).
+
+Tahoe Launch v0.2.18 adds a new-version dialog and a single update action
+that downloads, verifies, installs and restarts the launcher. Checks run
+at startup, every 15 minutes, and when its window receives focus.

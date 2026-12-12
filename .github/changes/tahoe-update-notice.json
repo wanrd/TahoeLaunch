@@ -1,0 +1,7 @@
+{
+  "group": "improvements",
+  "order": 0,
+  "authors": ["wanrd"],
+  "zh": "TahoeLaunch 显示新版本弹窗，点击更新后自动下载、校验并重启，支持失败后重试。",
+  "en": "TahoeLaunch shows a new-version dialog and downloads, verifies and restarts after one update action, with retry on failure."
+}

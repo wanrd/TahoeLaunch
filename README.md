@@ -13,12 +13,12 @@ TahoeLaunch запускает виртуальную машину macOS Tahoe �
 
 ## Обновления
 
-Новые версии скачиваются из этого репозитория. Приложение проверяет SHA‑256 файла и заменяет EXE при перезапуске. Если у вас версия без канала обновлений, замените её на текущий EXE один раз.
+При выходе новой версии в TahoeLaunch появляется окно с кнопкой «Обновить». Программа скачает обновление и перезапустится автоматически. Проверка выполняется при запуске, каждые 15 минут и при возвращении в окно лаунчера. Новые версии скачиваются из этого репозитория. Приложение проверяет SHA‑256 файла и заменяет EXE при перезапуске. Если у вас версия без канала обновлений, замените её на текущий EXE один раз.
 
 ## Сборка
 
 Соберите интерфейс командой `pnpm --dir frontend install --frozen-lockfile`, затем `pnpm --dir frontend build`. Для встроенного загрузчика возьмите соответствующий архив исходников reims-util из релиза, соберите Windows x64 утилиту и поместите её в `internal/macos/installer/tahoe-media/reims-util.exe`.
 
-Сборка релиза выполняется Go 1.26 с тегами `desktop,production,tahoe_https` и аргументами линковщика `-H windowsgui -X github.com/Nwflower/reims-go/internal/version.Version=v0.2.17 -X github.com/Nwflower/reims-go/internal/version.TahoeReleasesRepo=wanrd/TahoeLaunch`. Целевая платформа `windows/amd64`.
+Сборка релиза выполняется Go 1.26 с тегами `desktop,production,tahoe_https` и аргументами линковщика `-H windowsgui -X github.com/Nwflower/reims-go/internal/version.Version=v0.2.18 -X github.com/Nwflower/reims-go/internal/version.TahoeReleasesRepo=wanrd/TahoeLaunch`. Целевая платформа `windows/amd64`.
 
 Лицензия лаунчера — Apache 2.0. Сведения о компонентах и изменениях находятся в [NOTICE.md](NOTICE.md).

@@ -9,6 +9,7 @@ import { LogPanel, LogTab } from './components/LogPanel'
 import { SidebarToggle, TitleMenus } from './components/TitleMenus'
 import { ApplicationMenu } from './macos/ApplicationMenu'
 import type { TitleMenuProps } from './lib/titleMenu'
+import { TahoeUpdateNotice } from './components/TahoeUpdateNotice'
 import { UpdateCapsule } from './components/UpdateCapsule'
 import { DataRootReadOnly } from './components/DataRootReadOnly'
 import { ABOUT_ID, HOST_ID, INSTALLERS_ID, PAGE_IDS, PLUGINS_ID, SETTINGS_ID, Sidebar } from './components/Sidebar'
@@ -749,7 +750,7 @@ export const App: React.FC = () => {
       action: { label: tr('viewLogs'), onClick: () => openLogs('app') },
     })
   }
-  const update = useAppUpdate({ ready: !!state, tasks: taskMap, runningVMCount, onError: (e) => fail(tr('updateFailed'), e) })
+  const update = useAppUpdate({ ready: !!state && !state.needs_setup && !state.data_root_status?.read_only, tasks: taskMap, runningVMCount, onError: (e) => fail(tr('updateFailed'), e) })
   onHostDropAckRef.current = (ack) => showHostDropAck(ack, locale, toasts.push, fail)
 
   const runVMAction = async (name: string, action: VMBusyAction, fn: () => Promise<void>, okTitle?: string) => {
@@ -1171,7 +1172,7 @@ export const App: React.FC = () => {
   // Global shortcuts (see docs/design-guidelines.md). Dialogs own the keyboard while open.
   const shortcutRef = useRef<(e: KeyboardEvent) => void>(() => {})
   const appDialogOpen = showSetup || showReadOnly || showWizard || showSettings || affinityTarget || deleteTarget ||
-    discardSuspendTarget || sendTextTarget || cloneSource || onlineRecoveryTarget || diagResult || update.confirming || closeDownloadsOpen || elevationQueue.length > 0 || confirmQueue.length > 0
+    discardSuspendTarget || sendTextTarget || cloneSource || onlineRecoveryTarget || diagResult || update.confirming || update.noticeOpen || closeDownloadsOpen || elevationQueue.length > 0 || confirmQueue.length > 0
   shortcutRef.current = (e: KeyboardEvent) => {
     if (!e.ctrlKey || e.altKey || e.metaKey) return
     if (appDialogOpen) return
@@ -1620,6 +1621,7 @@ export const App: React.FC = () => {
           />
         )}
 
+        <TahoeUpdateNotice update={update} runningVMCount={runningVMCount} />
         <AppDialogs
           locale={locale}
           state={state}

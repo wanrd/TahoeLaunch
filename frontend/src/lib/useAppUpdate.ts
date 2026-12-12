@@ -4,7 +4,7 @@ import { api } from '../wails'
 
 export type UpdatePhase = 'none' | 'available' | 'downloading' | 'ready' | 'failed'
 
-const CHECK_EVERY_MS = 6 * 60 * 60 * 1000
+const CHECK_EVERY_MS = 15 * 60 * 1000
 const DISMISSED_KEY = 'reims-go-update-dismissed'
 
 interface Options {
@@ -26,10 +26,14 @@ export function useAppUpdate({ ready, tasks, runningVMCount, onError }: Options)
   })
   const [confirming, setConfirming] = useState(false)
   const [installing, setInstalling] = useState(false)
+  const [starting, setStarting] = useState(false)
+  const [error, setError] = useState('')
+  const [hiddenNotice, setHiddenNotice] = useState('')
+  const [installAfterTask, setInstallAfterTask] = useState('')
+  const actionBusy = useRef(false)
   const reqSeqRef = useRef(0)
 
-  // Check once the app is up, then every 6 hours, so the sidebar's update
-  // button shows up without opening the About page.
+  // Check at startup, every 15 minutes, and when returning to the launcher.
   useEffect(() => {
     if (!ready) return
     const check = () => {
@@ -40,7 +44,12 @@ export function useAppUpdate({ ready, tasks, runningVMCount, onError }: Options)
     }
     check()
     const id = window.setInterval(check, CHECK_EVERY_MS)
-    return () => window.clearInterval(id)
+    window.addEventListener('focus', check)
+    return () => {
+      reqSeqRef.current++
+      window.clearInterval(id)
+      window.removeEventListener('focus', check)
+    }
   }, [ready])
 
   const task = info?.has_update
@@ -64,6 +73,7 @@ export function useAppUpdate({ ready, tasks, runningVMCount, onError }: Options)
   const recheck = async (force = false) => {
     const seq = ++reqSeqRef.current
     setDismissed('')
+    setHiddenNotice('')
     try { localStorage.removeItem(DISMISSED_KEY) } catch (e) { console.warn('[app] clear dismissed update failed:', e) }
     try {
       const next = await api.CheckAppUpdate(force)
@@ -78,18 +88,57 @@ export function useAppUpdate({ ready, tasks, runningVMCount, onError }: Options)
 
   const download = () => { api.DownloadAppUpdate().catch(onError) }
   const confirmInstall = () => {
+    if (actionBusy.current) return
+    actionBusy.current = true
     setConfirming(false)
     setInstalling(true)
+    setError('')
     api.InstallAppUpdate().catch((e) => {
+      actionBusy.current = false
       setInstalling(false)
+      setError(String(e))
+      setHiddenNotice('')
       onError(e)
     })
   }
+
+  const updateAndRestart = async () => {
+    if (actionBusy.current || starting || installAfterTask) return
+    if (phase === 'ready') { confirmInstall(); return }
+    actionBusy.current = true
+    setStarting(true)
+    setError('')
+    try {
+      setInstallAfterTask(await api.DownloadAppUpdate())
+    } catch (e) {
+      setError(String(e))
+      onError(e)
+    } finally {
+      actionBusy.current = false
+      setStarting(false)
+    }
+  }
+
+  useEffect(() => {
+    if (!installAfterTask) return
+    const pending = tasks[installAfterTask]
+    if (!pending || pending.status === 'running') return
+    setInstallAfterTask('')
+    if (pending.status === 'done') {
+      confirmInstall()
+    } else {
+      setError(pending.error || 'Загрузка обновления прервана. Можно повторить попытку.')
+      setHiddenNotice('')
+    }
+  }, [installAfterTask, tasks])
   // Restarting leaves VMs running but pauses the host-guest bridges: say so first.
   const install = () => { if (runningVMCount > 0) setConfirming(true); else confirmInstall() }
 
   return {
-    info, setInfo, task, phase, installing, confirming,
+    info, setInfo, task, phase, installing, confirming, starting, error,
+    noticeOpen: phase !== 'none' && dismissed !== info?.latest && hiddenNotice !== info?.latest && !confirming,
+    hideNotice: () => { if (!installing) setHiddenNotice(info?.latest ?? '') },
+    updateAndRestart,
     shown: phase !== 'none' && !(phase === 'available' && dismissed === info?.latest),
     dismiss, recheck, download, install, confirmInstall, cancelInstall: () => setConfirming(false),
   }

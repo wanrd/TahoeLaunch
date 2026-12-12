@@ -1180,7 +1180,7 @@ export const App: React.FC = () => {
     const k = e.key.toLowerCase()
     if (k === 'n') { e.preventDefault(); openWizard() }
     else if (k === ',' && detail && effectiveState !== 'suspended' && effectiveState !== 'suspending' && effectiveState !== 'resuming') { e.preventDefault(); setShowSettings(true) }
-    else if (k === 'l') { e.preventDefault(); toggleLogs() }
+    else if (k === 'l' || e.code === 'KeyL') { e.preventDefault(); toggleLogs() }
     else if (k === 'b' && !showSetup) { e.preventDefault(); toggleSidebar() }
     else if (k === 'enter' && selectedVM && !e.shiftKey) { e.preventDefault(); primaryAction(vmRefKey(selectedVM)) }
   }

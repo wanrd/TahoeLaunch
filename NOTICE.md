@@ -162,3 +162,5 @@ updates (`internal/app/runtime_bindings.go`, `internal/selfupdate`,
 Tahoe Launch v0.2.18 adds a new-version dialog and a single update action
 that downloads, verifies, installs and restarts the launcher. Checks run
 at startup, every 15 minutes, and when its window receives focus.
+
+Tahoe Launch v0.2.19 recognizes the physical Ctrl+L key in non-Latin layouts when opening diagnostics logs.

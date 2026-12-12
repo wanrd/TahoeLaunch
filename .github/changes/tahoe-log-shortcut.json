@@ -1,0 +1,7 @@
+{
+  "group": "fixes",
+  "order": 0,
+  "authors": ["wanrd"],
+  "zh": "在非拉丁键盘布局下使用 Ctrl+L 打开日志面板。",
+  "en": "Open the log panel with Ctrl+L when using a non-Latin keyboard layout."
+}

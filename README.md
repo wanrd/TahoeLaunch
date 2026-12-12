@@ -19,6 +19,6 @@ TahoeLaunch запускает виртуальную машину macOS Tahoe �
 
 Соберите интерфейс командой `pnpm --dir frontend install --frozen-lockfile`, затем `pnpm --dir frontend build`. Для встроенного загрузчика возьмите соответствующий архив исходников reims-util из релиза, соберите Windows x64 утилиту и поместите её в `internal/macos/installer/tahoe-media/reims-util.exe`.
 
-Сборка релиза выполняется Go 1.26 с тегами `desktop,production,tahoe_https` и аргументами линковщика `-H windowsgui -X github.com/Nwflower/reims-go/internal/version.Version=v0.2.18 -X github.com/Nwflower/reims-go/internal/version.TahoeReleasesRepo=wanrd/TahoeLaunch`. Целевая платформа `windows/amd64`.
+Сборка релиза выполняется Go 1.26 с тегами `desktop,production,tahoe_https` и аргументами линковщика `-H windowsgui -X github.com/Nwflower/reims-go/internal/version.Version=v0.2.19 -X github.com/Nwflower/reims-go/internal/version.TahoeReleasesRepo=wanrd/TahoeLaunch`. Целевая платформа `windows/amd64`.
 
 Лицензия лаунчера — Apache 2.0. Сведения о компонентах и изменениях находятся в [NOTICE.md](NOTICE.md).
